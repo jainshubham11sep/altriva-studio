@@ -653,6 +653,78 @@ export const products: Product[] = [
     slug: "silk-crepe-shirt-white",
     aspect: "portrait",
   },
+  {
+    id: "101",
+    name: "MENS SATIN SHIRT - ROYAL BLUE",
+    displayName: "Men's Satin Shirt - Royal Blue",
+    category: "MENS NEW IN",
+    price: 40,
+    priceInr: 3299,
+    image: "/images/product/mens_satin_shirt_royal_blue/front.png",
+    hoverImage: "/images/product/mens_satin_shirt_royal_blue/back.png",
+    images: [
+      "/images/product/mens_satin_shirt_royal_blue/front.png",
+      "/images/product/mens_satin_shirt_royal_blue/back.png",
+    ],
+    description: "A fluid satin shirt in rich royal blue with a relaxed camp-collar silhouette. Cut from lustrous satin that drapes beautifully, this men's shirt moves from day to evening with ease. Style it buttoned for a sharp finish or open as an easy layer.",
+    badge: "New",
+    slug: "mens-satin-shirt-royal-blue",
+    aspect: "portrait",
+  },
+  {
+    id: "102",
+    name: "MENS SATIN SHIRT - MIDNIGHT NAVY",
+    displayName: "Men's Satin Shirt - Midnight Navy",
+    category: "MENS NEW IN",
+    price: 40,
+    priceInr: 3299,
+    image: "/images/product/mens_satin_shirt_midnight_navy/front.png",
+    hoverImage: "/images/product/mens_satin_shirt_midnight_navy/back.png",
+    images: [
+      "/images/product/mens_satin_shirt_midnight_navy/front.png",
+      "/images/product/mens_satin_shirt_midnight_navy/back.png",
+    ],
+    description: "A deep midnight-navy satin shirt with an effortless, oversized drape. The soft sheen of the satin lends quiet sophistication, while the camp collar and relaxed fit keep it modern. An easy hero piece for evenings out.",
+    badge: "New",
+    slug: "mens-satin-shirt-midnight-navy",
+    aspect: "portrait",
+  },
+  {
+    id: "103",
+    name: "MENS SATIN SHIRT - IVORY WHITE",
+    displayName: "Men's Satin Shirt - Ivory White",
+    category: "MENS NEW IN",
+    price: 40,
+    priceInr: 3299,
+    image: "/images/product/mens_satin_shirt_ivory_white/front.png",
+    hoverImage: "/images/product/mens_satin_shirt_ivory_white/back.png",
+    images: [
+      "/images/product/mens_satin_shirt_ivory_white/front.png",
+      "/images/product/mens_satin_shirt_ivory_white/back.png",
+    ],
+    description: "A clean ivory-white satin shirt cut with a relaxed, contemporary silhouette. The fluid satin catches the light beautifully and pairs seamlessly with tailored or casual trousers. Timeless, versatile and understated.",
+    badge: "New",
+    slug: "mens-satin-shirt-ivory-white",
+    aspect: "portrait",
+  },
+  {
+    id: "104",
+    name: "MENS SATIN SHIRT - CRIMSON RED",
+    displayName: "Men's Satin Shirt - Crimson Red",
+    category: "MENS NEW IN",
+    price: 40,
+    priceInr: 3299,
+    image: "/images/product/mens_satin_shirt_crimson_red/front.jpg",
+    hoverImage: "/images/product/mens_satin_shirt_crimson_red/back.jpg",
+    images: [
+      "/images/product/mens_satin_shirt_crimson_red/front.jpg",
+      "/images/product/mens_satin_shirt_crimson_red/back.jpg",
+    ],
+    description: "A bold crimson-red satin shirt with a lustrous finish and relaxed camp-collar cut. Designed to stand out, the rich red satin drapes with an easy elegance. A confident statement piece for the modern wardrobe.",
+    badge: "New",
+    slug: "mens-satin-shirt-crimson-red",
+    aspect: "portrait",
+  },
 ];
 
 export function getCollectionProducts(slug: string): Product[] {
@@ -664,7 +736,9 @@ export function getCollectionProducts(slug: string): Product[] {
     case "corset-tops":
       return products.filter(p => p.name.toUpperCase().includes("CORSET"));
     case "shirts":
-      return products.filter(p => p.name.toUpperCase().includes("SILK CREPE SHIRT") || p.name.toUpperCase().includes("RHIONSTONE SHIRT"));
+      return products.filter(p => p.name.toUpperCase().includes("SILK CREPE SHIRT") || p.name.toUpperCase().includes("RHIONSTONE SHIRT") || (p.category === "MENS NEW IN" && p.name.toUpperCase().includes("SATIN SHIRT")));
+    case "mens-shirts":
+      return products.filter(p => p.category === "MENS NEW IN" && p.name.toUpperCase().includes("SATIN SHIRT"));
     case "all-home":
       return products;
     default:
@@ -677,6 +751,7 @@ export const collectionTitles: Record<string, string> = {
   "womens-new-in": "Women's New In",
   "corset-tops":   "The Corset Edit",
   "shirts":        "Silk Crepe Shirts",
+  "mens-shirts":   "Men's Shirts",
   "all-home":      "All Home",
 };
 
@@ -697,6 +772,7 @@ export const mainNavLinks = [
   { label: "Womenswear", href: "/collections/womens-new-in" },
   { label: "Corset",     href: "/collections/corset-tops"   },
   { label: "Shirts",     href: "/collections/shirts"        },
+  { label: "Men's Shirts", href: "/collections/mens-shirts" },
 ];
 
 export const footerLinks = {
